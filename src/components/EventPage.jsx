@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   TECHNICAL_REGISTER_URL,
   eventData,
@@ -8,12 +8,13 @@ import {
 
 export default function EventPage({
   active,
+  screen = "home",
+  selectedEventKey = null,
+  onNavigateScreen,
   announcementOpen,
   onCloseAnnouncement,
 }) {
   const sectionRef = useRef(null);
-  const [screen, setScreen] = useState("home"); // 'home' | 'technical' | 'details' | 'hackathon'
-  const [selectedEventKey, setSelectedEventKey] = useState(null);
 
   useEffect(() => {
     if (active && sectionRef.current) {
@@ -36,8 +37,7 @@ export default function EventPage({
 
   function openEventDetails(eventKey) {
     if (!eventData[eventKey]) return;
-    setSelectedEventKey(eventKey);
-    setScreen("details");
+    onNavigateScreen("details", eventKey);
     sectionRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -124,7 +124,7 @@ export default function EventPage({
               <button
                 className="event-action-btn"
                 type="button"
-                onClick={() => setScreen("technical")}
+                onClick={() => onNavigateScreen("technical")}
               >
                 TO KNOW
               </button>
@@ -139,7 +139,7 @@ export default function EventPage({
               <button
                 className="event-action-btn"
                 type="button"
-                onClick={() => setScreen("hackathon")}
+                onClick={() => onNavigateScreen("hackathon")}
               >
                 TO KNOW
               </button>
@@ -167,7 +167,7 @@ export default function EventPage({
         <button
           className="event-back-btn"
           type="button"
-          onClick={() => setScreen("home")}
+          onClick={() => onNavigateScreen("home")}
         >
           ← BACK TO EVENTS
         </button>
@@ -181,6 +181,18 @@ export default function EventPage({
             MAXIMUM 3 MEMBERS PER TEAM | A TEAM CAN PARTICIPATE IN A MAXIMUM OF
             4 TECHNICAL EVENTS
           </p>
+        </div>
+
+        <div className="tech-register-wrap tech-register-top">
+          <a
+            id="technical-register-top-btn"
+            className="doom-green-btn"
+            href={TECHNICAL_REGISTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            REGISTER
+          </a>
         </div>
 
         <div className="technical-event-grid">
@@ -223,7 +235,7 @@ export default function EventPage({
         <button
           className="event-back-btn"
           type="button"
-          onClick={() => setScreen("technical")}
+          onClick={() => onNavigateScreen("technical")}
         >
           ← BACK TO TECHNICAL EVENTS
         </button>
@@ -273,7 +285,7 @@ export default function EventPage({
         <button
           className="event-back-btn"
           type="button"
-          onClick={() => setScreen("home")}
+          onClick={() => onNavigateScreen("home")}
         >
           ← BACK TO EVENTS
         </button>

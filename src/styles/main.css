@@ -3439,11 +3439,19 @@ body {
     margin-top: 30px;
 }
 
-/* Technical events: single register button under CODE RELAY */
+/* Technical events: register buttons above grid and under CODE RELAY */
 .tech-register-wrap {
     display: flex;
     justify-content: center;
     margin: 45px 0 30px;
+}
+
+.tech-register-wrap.tech-register-top {
+    margin: 28px 0 0;
+}
+
+#event .tech-register-top + .technical-event-grid {
+    margin-top: 45px !important;
 }
 
 @media (max-width: 600px) {
