@@ -439,10 +439,10 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 100vw !important;
-    height: 56.25vw !important;
-    min-width: 177.78vh !important;
-    min-height: 100vh !important;
+    width: max(100vw, 235vh) !important;
+    width: max(100vw, 235dvh) !important;
+    height: max(56.25vw, 132vh) !important;
+    height: max(56.25vw, 132dvh) !important;
     transform: translate(-50%, -50%);
     border: 0;
     filter: brightness(0.85) contrast(1.15) saturate(1.12);
