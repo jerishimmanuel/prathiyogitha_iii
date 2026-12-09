@@ -230,7 +230,7 @@ export default function AboutUsPage({ active, onNavigateToEvent }) {
               <article className="upcoming-card">
                 <div className="upcoming-image">
                   <img
-                    src="assets/Brochure.jpeg"
+                    src="assets/brochure_new.jpeg"
                     alt="PRATHIYOGITHA Volume 3 poster"
                   />
                 </div>

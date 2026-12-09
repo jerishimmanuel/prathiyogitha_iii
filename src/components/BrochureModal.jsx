@@ -35,7 +35,7 @@ export default function BrochureModal({ open, onClose }) {
 
       <div className="brochure-container">
         <img
-          src="assets/Brochure.jpeg"
+          src="assets/brochure_new.jpeg"
           id="brochure-image"
           alt="Official IMPULZI Brochure"
           onError={(e) => console.error("Brochure image not found", e.currentTarget.src)}
